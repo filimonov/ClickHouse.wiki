@@ -34,7 +34,7 @@ echo 'DROP TABLE test;' > migrations/000001_my_database_init.down.sql
 ➜ migrate -database 'clickhouse://localhost:9000' -path ./migrations down
 1/d my_database_init (2.164394ms)
 
-# clears all the database (use carefully - will not ask any confirmations)
+# clears the database (use carefully - will not ask any confirmations)
 ➜ migrate -database 'clickhouse://localhost:9000' -path ./migrations drop
 
 # migrate -database 'clickhouse://server1:9000?username=bob&password=secret123&database=logs' -path ./migrations 
