@@ -1,19 +1,23 @@
 # Clickhouse database schema migrations
 
-## migrate 
+## `migrate` 
 
-**[migrate](https://github.com/golang-migrate/migrate)** is simple schema migration tool written in golang, so only one executable needed (there are builds for major platforms). Support several databases including Clickhouse.
+`migrate` is simple schema migration tool written in golang.
+No external dependencies are required (like interpreter, jre), only one platform-specific executable.
 
-For clickhouse it creates one additional table in target database to store last migration. By default that table is called `schema_migrations`.
+`migrate` supports several databases, including ClickHouse (support was introduced by [@kshvakov](https://github.com/kshvakov)).
 
 Original project by [@mattes](https://github.com/mattes) is not supported [anymore](https://github.com/mattes/migrate/issues/348), active fork is here: [golang-migrate/migrate](https://github.com/golang-migrate/migrate)
 
+To store information about migrations state `migrate` creates one additional table in target database, by default that table is called `schema_migrations`.
+
+
 **Install:**
 
-[download](https://github.com/golang-migrate/migrate/releases) the **migrate** executable for your platform and put it to folder which listed in your %PATH environment.
+[download](https://github.com/golang-migrate/migrate/releases) the `migrate` executable for your platform and put it to the folder listed in your %PATH.
 
-On Linux:
 ```bash
+# on Linux:
 wget https://github.com/golang-migrate/migrate/releases/download/v3.2.0/migrate.linux-amd64.tar.gz
 tar -xzf migrate.linux-amd64.tar.gz 
 mkdir -p ~/bin
@@ -24,11 +28,12 @@ rm migrate.linux-amd64.tar.gz
 **Sample usage:** 
 ```bash 
 mkdir migrations
-# autocreate file with new migrations: migrate create -dir migrations -seq -digits 6 -ext sql my_database_init
-# edit migrations/000001_my_database_init.up.sql & migrations/000001_my_database_init.down.sql
-
 echo 'create table test(id UInt8) Engine = Memory;' > migrations/000001_my_database_init.up.sql
 echo 'DROP TABLE test;' > migrations/000001_my_database_init.down.sql
+
+# you can also auto-create file with new migrations with automatic numbering like that:
+# > migrate create -dir migrations -seq -digits 6 -ext sql my_database_init
+# edit migrations/000001_my_database_init.up.sql & migrations/000001_my_database_init.down.sql
 
 ➜ migrate -database 'clickhouse://localhost:9000' -path ./migrations up
 1/u my_database_init (6.502974ms)
@@ -38,8 +43,6 @@ echo 'DROP TABLE test;' > migrations/000001_my_database_init.down.sql
 
 # clears the database (use carefully - will not ask any confirmations)
 ➜ migrate -database 'clickhouse://localhost:9000' -path ./migrations drop
-
-# migrate -database 'clickhouse://server1:9000?username=bob&password=secret123&database=logs' -path ./migrations 
 ```
 
 **Connection string format**
