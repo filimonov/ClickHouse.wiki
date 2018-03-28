@@ -4,6 +4,8 @@
 
 **[migrate](https://github.com/golang-migrate/migrate)** is simple schema migration tool written in golang, so only one executable needed (there are builds for major platforms). Support several databases including Clickhouse.
 
+For clickhouse it creates one additional table in target database to store last migration. By default that table is called `schema_migrations`.
+
 Original project by [@mattes](https://github.com/mattes) is not supported [anymore](https://github.com/mattes/migrate/issues/348), active fork is here: [golang-migrate/migrate](https://github.com/golang-migrate/migrate)
 
 **Install:**
@@ -39,6 +41,19 @@ echo 'DROP TABLE test;' > migrations/000001_my_database_init.down.sql
 
 # migrate -database 'clickhouse://server1:9000?username=bob&password=secret123&database=logs' -path ./migrations 
 ```
+
+**Connection string format**
+
+`clickhouse://host:port?username=user&password=qwerty&database=clicks`
+
+| URL Query  | Description |
+|------------|-------------|
+| `x-migrations-table`| Name of the migrations table |
+| `database` | The name of the database to connect to |
+| `username` | The user to sign in as |
+| `password` | The user's password | 
+| `host` | The host to connect to. |
+| `port` | The port to bind to. |
 
 ### Other
 
