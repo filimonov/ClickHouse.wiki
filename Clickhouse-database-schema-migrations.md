@@ -1,5 +1,3 @@
-# Clickhouse database schema migrations
-
 ## `migrate` 
 
 `migrate` is simple schema migration tool written in golang.
@@ -12,7 +10,7 @@ Original project by [@mattes](https://github.com/mattes) is not supported [anymo
 To store information about migrations state `migrate` creates one additional table in target database, by default that table is called `schema_migrations`.
 
 
-**Install:**
+### Install:
 
 [download](https://github.com/golang-migrate/migrate/releases) the `migrate` executable for your platform and put it to the folder listed in your %PATH.
 
@@ -25,7 +23,7 @@ mv migrate.linux-amd64 ~/bin/migrate
 rm migrate.linux-amd64.tar.gz 
 ```
 
-**Sample usage:** 
+### Sample usage:
 ```bash 
 mkdir migrations
 echo 'create table test(id UInt8) Engine = Memory;' > migrations/000001_my_database_init.up.sql
@@ -45,7 +43,7 @@ echo 'DROP TABLE test;' > migrations/000001_my_database_init.down.sql
 ➜ migrate -database 'clickhouse://localhost:9000' -path ./migrations drop
 ```
 
-**Connection string format**
+### Connection string format
 
 `clickhouse://host:port?username=user&password=qwerty&database=clicks`
 
@@ -58,7 +56,7 @@ echo 'DROP TABLE test;' > migrations/000001_my_database_init.down.sql
 | `host` | The host to connect to. |
 | `port` | The port to bind to. |
 
-*Replicated / Distributed / Cluster environments.*
+### Replicated / Distributed / Cluster environments.
 
 By default `migrate` create table `schema_migrations` with the following structure
 ```sql
@@ -77,8 +75,10 @@ migrate -database 'clickhouse://localhost:9000' -path ./migrations force 123456 
 
 If you will need to run migrations on other servers later you will 
 
-### Other
+## Other
 
-* https://github.com/smi2/phpMigrationsClickhouse  and also their article (Russian): https://habrahabr.ru/company/smi2/blog/317682/ 
+* https://github.com/smi2/phpMigrationsClickhouse 
+
+  and also their article (Russian): https://habrahabr.ru/company/smi2/blog/317682/ 
 * Flybase - there is pull request https://github.com/flyway/flyway/pull/1773 and issue https://github.com/flyway/flyway/issues/1772. You can try to use that fork: https://github.com/peturrun/flyway/tree/clickhouse
 * more?
