@@ -73,8 +73,6 @@ If you need to use `migrate` in some multiserver environment (replicated / clust
 migrate -database 'clickhouse://localhost:9000' -path ./migrations force 123456 # force version 123456
 ```
 
-If you will need to run migrations on other servers later you will 
-
 ## Other
 
 * https://github.com/smi2/phpMigrationsClickhouse 
