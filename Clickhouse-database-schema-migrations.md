@@ -58,6 +58,25 @@ echo 'DROP TABLE test;' > migrations/000001_my_database_init.down.sql
 | `host` | The host to connect to. |
 | `port` | The port to bind to. |
 
+*Replicated / Distributed / Cluster environments.*
+
+By default `migrate` create table `schema_migrations` with the following structure
+```sql
+CREATE TABLE schema_migrations (
+  version UInt32,
+  dirty UInt8,
+  sequence UInt64
+) ENGINE = TinyLog
+```
+That allow to store version of schema locally. 
+
+If you need to use `migrate` in some multiserver environment (replicated / cluster) you should create `schema_migrations` manually with the same structure and with appropriate Engine (Replicated / Distributed), otherwise other servers will not know the version of the DB schema. As an alternative you can force the current version number on other server manually, like that: 
+```bash
+migrate -database 'clickhouse://localhost:9000' -path ./migrations force 123456 # force version 123456
+```
+
+If you will need to run migrations on other servers later you will 
+
 ### Other
 
 * https://github.com/smi2/phpMigrationsClickhouse  and also their article (Russian): https://habrahabr.ru/company/smi2/blog/317682/ 
